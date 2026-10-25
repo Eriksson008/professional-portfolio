@@ -1,5 +1,7 @@
 # Task title
 
+Status: active <!-- active | blocked | done. When done, move this file to tasks/done/ in the same change. -->
+
 ## Outcome
 
 Describe the user-visible or engineering outcome.

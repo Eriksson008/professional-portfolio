@@ -20,9 +20,14 @@ precedence over them.
   (`scripts/verify.sh` under bash) when the change reaches beyond one module, and before reporting a
   substantial change done. Report what ran, what failed and what was skipped. A failure that predates
   your change is reported, not fixed in passing, and a test is not edited to make it pass.
-- **Plan.** Work that will span sessions or change hands gets `tasks/<date>-<slug>.md`: objective,
-  constraints, discoveries, approach, progress, open questions, validation status. Keep it current as
-  you go and move it to `tasks/done/` when the work lands. Smaller work needs no plan file.
+- **Plan.** Work that will span sessions or change hands gets `tasks/<date>-<slug>.md`, opening with a
+  `Status:` line (`active`, `blocked` or `done`), then objective, constraints, discoveries, approach,
+  progress, open questions, validation status. Keep it current as you go. When the work lands, set
+  `Status: done` and move the file to `tasks/done/` in the same change, so `tasks/` holds only work in
+  flight. Smaller work needs no plan file.
+- **Hand-off.** Before you finish, if your work is uncommitted, say so: list the files, name the plan
+  they belong to, and offer to commit them on a branch. Uncommitted work in this shared workspace gets
+  swept into another session's commit. Commit only on the go-ahead.
 - **Docs.** Edit a doc when your change makes it wrong, or when you had to work out a constraint the
   next session would otherwise work out again. Implementation facts go in this repo's docs; a
   repeatable procedure becomes a skill.
