@@ -65,18 +65,14 @@ site served by nginx on port 8790** (localhost-only by default). It supports the
 person, same facts, same confidentiality rules).
 
 This is its own standalone top-level repo (moved out of `resume-project` on 2026-06-29). The
-sibling [`../resume-project/CLAUDE.md`](../resume-project/CLAUDE.md) holds the canonical personal
-details, verifiable-metrics rules, and confidentiality mapping — **those still govern this site
+sibling `../resume-project/AGENTS.md` holds the metrics and confidentiality rules, and its local-only
+`resources/CANONICAL-FACTS.md` holds the canonical personal details — **those still govern this site
 too**; keep the two in sync when a shared fact changes.
-
-> History: this started as a no-build static HTML/CSS/JS site. On 2026-06-30 it was rebuilt as a
-> Vite + React + TS app and Dockerized, so the repo itself demonstrates the stack it describes.
 
 ## Working agreement (read first)
 
-- **Read `PROJECT_CONTEXT.md` first**, then the sibling
-  [`../resume-project/CLAUDE.md`](../resume-project/CLAUDE.md) for canonical facts and the
-  confidentiality rules.
+- **Read `PROJECT_CONTEXT.md` first**, then the sibling `../resume-project/AGENTS.md` for the
+  confidentiality rules and where the canonical facts live.
 - **Check `README.md`** for stack, dev commands, Docker usage, and deployment notes.
 - Keep changes simple — avoid over-engineering. No CSS-in-JS, no UI kit, no stock images, no
   gimmicky animations. Approved visual library (2026-07-03): **framer-motion** (via `LazyMotion`
@@ -150,13 +146,13 @@ installed — do **not** reinstall):
 | build | `npm run build` | `tsc -b && vite build` (build also typechecks) |
 | format | `npm run format` | prettier (optional) |
 
-Or run the supported gates at once: `pwsh scripts/verify.ps1` / `bash scripts/verify.sh`. The
+Or run the supported gates at once: `powershell -NoProfile -File scripts\verify.ps1` / `bash scripts/verify.sh`. The
 companion Cloudflare Worker in `cloudflare/ask-fredrik-worker/` has its own checks (`npm run check`,
 `npm test`) — run those when the Worker changes. The verify script **never deploys**.
 
 ## Agent workflow & coordination
 
-- **Task packets:** copy `tasks/TEMPLATE.md` for any non-trivial change.
+- **Task packets:** when the Plan rule above calls for a plan file, start from `tasks/TEMPLATE.md`.
 - **Shared playbooks:** `../.agents/skills/` (workspace-shared) — `implement-feature`,
   `investigate-bug`, `verify-change`, `review-change`, `update-project-status`.
 - **Claude Code subagents:** `.claude/agents/explorer.md` (read-only recon) and
