@@ -574,7 +574,7 @@ docker compose up --build       # production container at http://localhost:8790 
 
   **Unique among the four apps: nothing was exempted.** Access here is scoped to the `/admin`
   paths only, so `/` and `/share` were already public and the wrapper works as shipped — no
-  Bypass policy, no new application. Card Pilot, AFR and Homebase each needed one; this did not.
+  Bypass policy, no new application. Front Pocket, AFR and Homebase each needed one; this did not.
   Live-verified 2026-07-27: `/share` and `/og-ask-fredrik.png` return `200` with no Access change,
   while `/admin/ask-fredrik/` still `302`s. That is also why the wrapper points _at_ the dashboard
   rather than trying to make the dashboard previewable: the gate on `/admin/ask-fredrik/` **is**
