@@ -163,7 +163,7 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
       'largest contributor at 63% of its commits — Salesforce records streamed into Elasticsearch ' +
       'and answered over with Spring AI on Amazon Bedrock, so business users could reach client ' +
       'detail without a Salesforce read-only license; ' +
-      'and an enterprise Salesforce platform where he is the top contributor with 470+ commits ' +
+      'and an enterprise Salesforce platform where he was the top contributor with 470+ commits ' +
       'and led the team from 2025. Three of his own: this portfolio and the assistant ' +
       'answering you now, Homebase — a household app he runs in production on Cloudflare ' +
       'Workers and D1 with live schema migrations, a scheduled job, and 173 tests — and App ' +
@@ -180,7 +180,7 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
       'Node/Express. Frontend: React and TypeScript (and Next.js in personal projects). Cloud: ' +
       'AWS — ECS/Fargate, Application Load Balancer, CloudFormation, Secrets Manager, Amazon ' +
       'Bedrock, DynamoDB — with OIDC/Azure AD access control. Data: PostgreSQL/Aurora, DynamoDB, ' +
-      'and Elasticsearch/Logstash/Kibana (ELK). Platform: an enterprise Salesforce estate he led and is the top ' +
+      'and Elasticsearch/Logstash/Kibana (ELK). Platform: an enterprise Salesforce estate he led and was the top ' +
       'contributor on (Apex, Lightning Web Components, OmniStudio). Delivery: CI/CD with Jenkins, ' +
       'GitHub Actions, and Copado, plus Docker. In his own shipped projects he also works on ' +
       'Cloudflare Workers, D1, Workers AI, and Cloudflare Access, and has built with Tauri/Rust ' +
@@ -198,6 +198,42 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
       'with real leadership: he led a platform team, owned releases and production ' +
       'support, and mentored other engineers. Every number he claims is documented; the résumé on ' +
       'this site mirrors the same facts.',
+  },
+  {
+    // Without this, "work with" reads as a question about a technology.
+    intent: 'like_to_work_with',
+    question: '',
+    keywords: ['is he like to work', 'whats he like to work', 'is fredrik like to work', 'coworker', 'co-worker', 'colleague', 'teammate'],
+    answer:
+      'As acting Technical Lead, Fredrik led 7 engineers across two teams, reviewed their code and mentored 3 of them. ' +
+      'He says he cares about being a dependable owner and raising quality through reviews and testing. His employer ' +
+      'gave him its highest rating, “Exceptional Impact,” three years in a row (2023–2025). What he is like day to day ' +
+      'is better judged by talking to him.',
+  },
+  {
+    // Before leadership, whose 'team' and 'manage' would win "product team" and "product manager" on the tie.
+    intent: 'working_with_people',
+    question: '',
+    keywords: [
+      'product people',
+      'product manager',
+      'product owner',
+      'product team',
+      'designers',
+      'stakeholder',
+      'non-technical',
+      'nontechnical',
+      'business people',
+      'business users',
+      'business side',
+      'cross-functional',
+      'cross functional',
+    ],
+    answer:
+      'As acting Technical Lead, Fredrik turned business needs into technical plans for two teams, on a ' +
+      'Salesforce platform serving about 250 Group Insurance users. He was also the largest contributor to an ' +
+      'AI assistant that let business users ask about client detail in plain language. His portfolio does not ' +
+      'describe his day-to-day work with product managers or designers, so that is a good question for him.',
   },
   {
     intent: 'leadership',
@@ -233,7 +269,7 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
     question: 'How does Fredrik use AWS and cloud?',
     keywords: ['cloud experience', 'use cloud', 'deployment', 'infrastructure', 'devops', 'ci/cd', 'cicd'],
     answer:
-      'Fredrik works with AWS daily: containerized services on ECS/Fargate behind an Application ' +
+      'Fredrik has run production systems on AWS: containerized services on ECS/Fargate behind an Application ' +
       'Load Balancer, infrastructure defined in CloudFormation, configuration in Secrets ' +
       'Manager/SSM, OIDC/Azure AD access control, Amazon Bedrock and DynamoDB, and release ' +
       'automation in Jenkins alongside GitHub Actions and Copado. Outside work he owns the whole ' +
@@ -248,8 +284,8 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
     question: 'What Salesforce experience does Fredrik have?',
     keywords: ['salesforce', 'omnistudio', 'crm'],
     answer:
-      'Fredrik is the #1 contributor on an enterprise Salesforce platform and led its team from ' +
-      '2025. He works in Apex, Lightning Web Components, and OmniStudio, owned Copado ' +
+      'Fredrik was the #1 contributor on an enterprise Salesforce platform and led its team from ' +
+      '2025 to June 2026. He built in Apex, Lightning Web Components, and OmniStudio, owned Copado ' +
       'deployments and release coordination, and handled production support and data fixes for ' +
       'business-critical delivery — work that contributed to three consecutive “Exceptional ' +
       'Impact” ratings.',
@@ -259,9 +295,9 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
     question: 'Does Fredrik have production support experience?',
     keywords: ['production support', 'on call', 'on-call', 'incident', 'support experience', 'troubleshoot', 'operations'],
     answer:
-      'Yes — production support is a core part of Fredrik’s role, not an afterthought. He owns ' +
+      'Yes — production support was a core part of Fredrik’s last role, not an afterthought. He owned ' +
       'production support for an enterprise Salesforce platform (incidents, data fixes, ' +
-      'business-critical delivery) and supports the AWS-deployed systems he builds. His working ' +
+      'business-critical delivery) and supported the AWS-deployed systems he built. His working ' +
       'principle is that you support what you ship — it’s part of what earned three consecutive ' +
       '“Exceptional Impact” ratings.',
   },

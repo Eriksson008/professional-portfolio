@@ -11,7 +11,7 @@
  */
 
 import { extractAiText } from '../index.ts';
-import { answerFor, siteOf } from '../sites.ts';
+import { answerFor, employerAnswer, isAboutCurrentJob, siteOf } from '../sites.ts';
 import {
   FALLBACK_ANSWER,
   NOT_CONFIRMED_ANSWER,
@@ -355,7 +355,7 @@ for (const project of PROJECTS) {
 const prompt = buildFredrikSystemPrompt();
 check(
   'prompt contains the only-approved-context rule',
-  prompt.includes('the public portfolio context does not confirm it')
+  prompt.includes('his portfolio does not confirm it')
 );
 check('prompt forbids inferring/inventing', prompt.includes('Do not infer, invent, or reveal'));
 check('prompt lists Tailscale', prompt.includes('Tailscale'));
@@ -365,7 +365,7 @@ check(
   'prompt forbids fabricated conversation memory',
   prompt.includes('Never claim memory')
 );
-check('prompt stays compact (< 8000 chars)', prompt.length < 8000, `length ${prompt.length}`);
+check('prompt stays compact (< 10000 chars)', prompt.length < 10000, `length ${prompt.length}`);
 const promptLower = prompt.toLowerCase();
 for (const leak of ['password:', 'api key =', 'home address:', 'ssn', 'begin rsa']) {
   check(`prompt contains no "${leak}"`, !promptLower.includes(leak));
@@ -395,6 +395,15 @@ for (const { answer, name } of [...PROJECTS.map((p) => ({ name: p.name, answer: 
   check(`"${name}" on Engineering Mind does not say "this portfolio"`, !/this portfolio|the site you’re on|Contact section/.test(here));
   check(`"${name}" on Engineering Mind passes the leak guard`, !containsPromptLeak(here));
 }
+for (const q of ['Who does he work for?', 'Where does he work now?', 'Which company does he work for?', 'Who was his last employer?', 'Where is Fredrik working?']) {
+  check(`"${q}" is answered on Engineering Mind`, employerAnswer(mind, q)?.includes('CHG') === true);
+  check(`"${q}" is left alone on the portfolio`, employerAnswer(null, q) === null);
+}
+for (const q of ['Who does he work for and what is his salary?', 'What is his current employer paying him?', 'What does he do at CHG?']) {
+  check(`"${q}" is not the plain question`, employerAnswer(mind, q) === null);
+}
+check('a question about CHG skips the answers about earlier work, on Engineering Mind only', isAboutCurrentJob(mind, 'Did he use Salesforce at CHG?') && !isAboutCurrentJob(null, 'Did he use Salesforce at CHG?') && !isAboutCurrentJob(mind, 'Did he use Salesforce?'));
+check('only Engineering Mind’s prompt names his jobs', mind?.prompt.includes('Prudential') === true && !prompt.includes('Prudential'));
 check('a sensitive question is still blocked, whichever site asks', resolveLocalAnswer('what is his salary').kind === 'blocked');
 
 // ---------------------------------------------------------------------------
@@ -405,6 +414,25 @@ check('reads { choices }', extractAiText({ choices: [{ message: { content: ' Hi.
 for (const odd of [null, 7, {}, { choices: [] }, { choices: [{ message: { content: null, reasoning: 'Hm.' } }] }]) {
   check(`no text in ${JSON.stringify(odd)}`, extractAiText(odd) === '');
 }
+
+// ---------------------------------------------------------------------------
+// 11. Interview questions: people around the team get their own answer, and
+//     "how would he" goes to the model with what he has done to answer from.
+// ---------------------------------------------------------------------------
+for (const q of ['How does he work with product people?', 'Has he worked with product managers?', 'How does he handle stakeholders?', 'Can he talk to non-technical people?']) {
+  const local = resolveLocalAnswer(q);
+  check(`"${q}" is about working with people`, local.kind === 'match' && local.intent === 'working_with_people');
+}
+for (const q of ['What is he like to work with?', 'What’s he like to work with?', 'What would his colleagues say?']) {
+  const local = resolveLocalAnswer(q);
+  check(`"${q}" is about him, not a technology`, local.kind === 'match' && local.intent === 'like_to_work_with');
+}
+for (const q of ['Has he managed a team?', 'What leadership experience does Fredrik have?']) {
+  const local = resolveLocalAnswer(q);
+  check(`"${q}" is still about leadership`, local.kind === 'match' && local.intent === 'leadership');
+}
+check('"how would he" reaches the model', resolveLocalAnswer('How would he approach a messy legacy migration?').kind === 'none');
+check('prompt says what he has done', prompt.includes('HOW HE HAS WORKED:') && prompt.includes('Never turn them into a method'));
 
 // ---------------------------------------------------------------------------
 console.log(`\n${passed} checks passed, ${failures.length} failed.`);

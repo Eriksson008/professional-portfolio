@@ -36,7 +36,7 @@
 import { authenticateAdmin, type AdminIdentity } from './access.ts';
 import { FALLBACK_ANSWER, RATE_LIMITED_ANSWER, SYSTEM_PROMPT } from './fredrik-context.ts';
 import { containsPromptLeak, resolveLocalAnswer } from './matcher.ts';
-import { answerFor, type Site, siteOf } from './sites.ts';
+import { answerFor, employerAnswer, isAboutCurrentJob, type Site, siteOf } from './sites.ts';
 
 /** Minimal structural type for the Workers AI binding — keeps the Worker
  *  compiling and running whether or not the binding is configured. */
@@ -463,6 +463,10 @@ async function handleAsk(
     return respond(RATE_LIMITED_ANSWER, 'rate_limited', null, null);
   }
 
+  // Where he works, on a site that says so itself.
+  const employer = employerAnswer(site, question);
+  if (employer) return respond(employer, 'static', 'employer', null);
+
   // 2–3. Deterministic local resolution: the sensitive filter, curated Q&A,
   // the skill/project knowledge base, and the conservative not-confirmed
   // answer — free, instant, and never reaches the model.
@@ -470,7 +474,7 @@ async function handleAsk(
   if (local.kind === 'blocked') {
     return respond(local.answer, 'blocked', 'sensitive', null);
   }
-  if (local.kind === 'match') {
+  if (local.kind === 'match' && !isAboutCurrentJob(site, question)) {
     return respond(answerFor(site, question, local.intent, local.answer), 'static', local.intent, null);
   }
 

@@ -14,7 +14,9 @@ export interface Site {
   about: string;
   /** Wording of the portfolio's answers that is not true here, and what to say in its place. */
   wording: ReadonlyArray<readonly [from: RegExp, to: string]>;
-  /** One line added to the model's prompt. */
+  /** Where he works and worked, if this site says so itself. Answers "who does he work for?", which is off limits elsewhere. */
+  employer?: string;
+  /** What is added to the model's prompt. */
   prompt: string;
 }
 
@@ -31,10 +33,22 @@ const MIND: Site = {
     [/\bthis portfolio\b/g, 'his Professional Portfolio'],
     [/\bon this site\b/g, 'on his Professional Portfolio'],
   ],
+  employer:
+    'Fredrik has been a Software Engineer at CHG since September 2026, on the data platform team. Before that he was at ' +
+    'Prudential from February 2022 to June 2026, where he became a Senior Software Engineer and acting Technical Lead.',
   prompt:
     'The visitor is in the workspace of his newer portfolio site, Engineering Mind: an astronaut made of stars, with a small ' +
     'computer inside, built with React, TypeScript, Vite and Three.js. "This site" means that one, not the Professional ' +
-    'Portfolio. His résumé is in its Files app.',
+    'Portfolio. His résumé is in its Files app.\n' +
+    // This site names both employers, so the rule above that keeps them out does not hold here.
+    'This site also gives his jobs, so here you may state them. Asked about one, give its line, and ' +
+    'only say something is not confirmed if the question asks for more than that:\n' +
+    '- CHG, since September 2026: Software Engineer on the data platform team, building sales applications for reps on both ' +
+    'the provider and client sides.\n' +
+    '- Prudential, Group Insurance Technology, February 2022 to June 2026: Software Engineer (a consultant through Genesis10 ' +
+    'until June 2023), Senior Software Engineer from 2024, acting Technical Lead from 2025. All the work marked ' +
+    '[professional] and "at work" above was there, not at CHG.\n' +
+    '- WTEC, February 2020 to November 2021: Mechanical Engineer.',
 };
 
 const SITES: readonly Site[] = [MIND];
@@ -46,6 +60,22 @@ export function siteOf(page: string | null): Site | null {
 
 /** "This site", "this app": the visitor means where they are, not the project called Professional Portfolio. */
 const MEANS_HERE = /\b(this|the) (site|website|page|app|web ?app)\b|\bengineering mind\b/i;
+
+/** Only the plain question, start to end: anything more in it goes through the privacy filter like every other question. */
+const WHO_FOR =
+  /^(so )?((who|what company|which company|where) (does|is|did) (he|fredrik)( currently)? (work|working|employed)( for| at| by)?|(who|what) (is|was) (his|fredriks?) (current |last |previous )?(employer|company))( now| currently| today| before| before that)?$/;
+
+/** The answer to "who does he work for?", on a site that says so itself. */
+export function employerAnswer(site: Site | null, question: string): string | null {
+  const plain = question.toLowerCase().replace(/[’']/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+  return site?.employer && WHO_FOR.test(plain) ? site.employer : null;
+}
+
+/**
+ * A question about the job he has now. The curated answers are all about earlier work and do not say where it was, so
+ * "did he use Salesforce at CHG?" would get a yes that is not true. The model, which knows which job was which, answers.
+ */
+export const isAboutCurrentJob = (site: Site | null, question: string): boolean => Boolean(site?.employer) && /\bchg\b/i.test(question);
 
 /** A curated answer in the terms of the site that asked. Only wording changes: no fact is added or taken away. */
 export function answerFor(site: Site | null, question: string, intent: string | null, answer: string): string {

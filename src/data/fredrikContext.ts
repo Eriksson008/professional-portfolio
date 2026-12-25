@@ -170,7 +170,7 @@ export const curatedAnswers: CuratedAnswer[] = [
     followUps: ['stack', 'strengths', 'why-interview'],
     keywords: ['project', 'built', 'portfolio piece', 'work sample', 'case stud', 'shipped'],
     answer:
-      'Three from work: a greenfield client onboarding platform he led the architecture and delivery of — three integrated microservices, roughly 16,000 lines across 144 commits in under five weeks, including a passwordless authentication flow built to enterprise CIAM and penetration-test requirements; an enterprise AI assistant where he was the single largest contributor at 63% of its commits (React, Spring AI, Amazon Bedrock, ECS/Fargate); and an enterprise Salesforce platform where he is the top contributor and has led the team since 2025. Three of his own: this portfolio and the assistant answering you, Homebase — a household app he runs in production on Cloudflare Workers and D1 with live schema migrations, a scheduled job, and 173 tests — and App Dashboard, a Tauri/Rust desktop control plane for local containerized services.',
+      'Three from work: a greenfield client onboarding platform he led the architecture and delivery of — three integrated microservices, roughly 16,000 lines across 144 commits in under five weeks, including a passwordless authentication flow built to enterprise CIAM and penetration-test requirements; an enterprise AI assistant where he was the single largest contributor at 63% of its commits (React, Spring AI, Amazon Bedrock, ECS/Fargate); and an enterprise Salesforce platform where he was the top contributor and led the team from 2025. Three of his own: this portfolio and the assistant answering you, Homebase — a household app he runs in production on Cloudflare Workers and D1 with live schema migrations, a scheduled job, and 173 tests — and App Dashboard, a Tauri/Rust desktop control plane for local containerized services.',
   },
   {
     id: 'stack',
@@ -193,7 +193,7 @@ export const curatedAnswers: CuratedAnswer[] = [
       'typescript',
     ],
     answer:
-      'Backend: Java 21 / Spring Boot, REST APIs and service-to-service integration, plus Node/Express. Frontend: React and TypeScript (and Next.js in personal projects). Cloud: AWS — ECS/Fargate, Application Load Balancer, CloudFormation, Secrets Manager, Amazon Bedrock, DynamoDB — with OIDC/Azure AD access control. Data: PostgreSQL/Aurora, DynamoDB, and Elasticsearch/ELK. Platform: an enterprise Salesforce estate he leads and is the top contributor on (Apex, Lightning Web Components, OmniStudio). Delivery: CI/CD with Jenkins, GitHub Actions, and Copado, plus Docker. In his own shipped projects he also works on Cloudflare Workers, D1, Workers AI, and Cloudflare Access, and has built with Tauri/Rust and Model Context Protocol tooling.',
+      'Backend: Java 21 / Spring Boot, REST APIs and service-to-service integration, plus Node/Express. Frontend: React and TypeScript (and Next.js in personal projects). Cloud: AWS — ECS/Fargate, Application Load Balancer, CloudFormation, Secrets Manager, Amazon Bedrock, DynamoDB — with OIDC/Azure AD access control. Data: PostgreSQL/Aurora, DynamoDB, and Elasticsearch/ELK. Platform: an enterprise Salesforce estate he led and was the top contributor on (Apex, Lightning Web Components, OmniStudio). Delivery: CI/CD with Jenkins, GitHub Actions, and Copado, plus Docker. In his own shipped projects he also works on Cloudflare Workers, D1, Workers AI, and Cloudflare Access, and has built with Tauri/Rust and Model Context Protocol tooling.',
   },
   {
     id: 'why-interview',

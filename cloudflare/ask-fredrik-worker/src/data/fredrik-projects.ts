@@ -254,8 +254,8 @@ export const PROJECTS: ProjectKnowledge[] = [
       'No internal system names, client names, URLs, or confidential architecture details — high-level only',
     ],
     allowedAnswer:
-      'Fredrik is the #1 contributor on an enterprise Salesforce platform and led its team from ' +
-      '2025: Apex, Lightning Web Components, and OmniStudio development, Copado deployments ' +
+      'Fredrik was the #1 contributor on an enterprise Salesforce platform and led its team from ' +
+      '2025 to June 2026: Apex, Lightning Web Components, and OmniStudio development, Copado deployments ' +
       'and release coordination, and production support for business-critical delivery.',
   },
 ];

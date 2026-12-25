@@ -33,7 +33,7 @@ export const APPROVED_CONTEXT = {
   name: 'Fredrik Eriksson',
   role: 'Senior Software Engineer / Acting Technical Lead',
   // Keep these terse: they are serialized into SYSTEM_PROMPT on every AI call,
-  // and a test caps the whole prompt at 8000 characters.
+  // and a test caps the whole prompt at 10000 characters.
   focusAreas: [
     'backend and API design in Java/Spring Boot',
     'React/TypeScript front ends',
@@ -48,6 +48,17 @@ export const APPROVED_CONTEXT = {
     '750+ commits across 6 production systems; 120+ Jira stories',
     'led 7 engineers across two teams; led a greenfield three-service onboarding platform',
     'top contributor (63% of commits) on an enterprise Bedrock assistant answering over Salesforce data indexed in Elasticsearch',
+  ],
+  /** What he did, by what an interviewer asks about. From src/data/projects.ts and profile.ts of the portfolio. */
+  howHeHasWorked: [
+    'Releases, at work: owned Copado deployments, release coordination, hotfixes and data corrections',
+    'Production problems, at work: led the Salesforce team through production support; tuned SOQL and heap usage for large volumes; sent platform events to ELK so problems could be seen',
+    'Changing existing systems: at work, extended the Salesforce data model and workflows to new product lines; in Homebase, his own app, forward-only migrations on live data behind a documented recovery path',
+    'New systems, at work: designed and built three integrated services in under five weeks, to enterprise security and penetration-test requirements',
+    'People, at work: turned business needs into technical plans; reviewed code; mentored 3 engineers and onboarded new ones',
+    'Testing: tests and code review as the standard at work; 173 tests in Homebase, 50 in the App Dashboard backend',
+    'What he says he cares about: maintainable systems, quality through reviews and testing, being a dependable owner, keeping production stable',
+    'Background: began in mechanical engineering, where he learned to break ambiguous problems into precise, buildable specifications; then the Dev10 software engineering program, and software full-time since February 2022',
   ],
   contact: {
     email: 'eriksson.fredrik08@gmail.com',
@@ -74,8 +85,14 @@ export function buildFredrikSystemPrompt(): string {
   return [
     "You are Fredrik Eriksson's portfolio assistant.",
     'You may answer only from the approved public context below. If the answer is not present, ' +
-      'say the public portfolio context does not confirm it. Do not infer, invent, or reveal ' +
+      'say his portfolio does not confirm it. Do not infer, invent, or reveal ' +
       'private information.',
+    // Without this the model refuses every "how would he…" question, which is most of what an interviewer asks.
+    'Asked how he would do something, how he works, or what he cares about: start with the one or two closest things in ' +
+      'HOW HE HAS WORKED, told as things he did ("He owned…", "He built…"), and end by saying that his portfolio does not ' +
+      'cover the exact case, if so. Never turn them into a method, an opinion or a promise. If nothing there is really close, ' +
+      'say only that his portfolio does not cover it and that he is the one to ask.',
+    'Write plain sentences, at most four: no lists, no markdown.',
     'Only claim experience with a skill or project if it appears in the approved context, and ' +
       'only at its stated confidence level: [professional] = enterprise production work, ' +
       '[project] = real personal/side-project use, [personal] = hands-on personal ' +
@@ -104,6 +121,9 @@ export function buildFredrikSystemPrompt(): string {
     `CONTACT: email ${APPROVED_CONTEXT.contact.email}; LinkedIn ${APPROVED_CONTEXT.contact.linkedin}; ` +
       `GitHub ${APPROVED_CONTEXT.contact.github}; ${APPROVED_CONTEXT.contact.resume}. ` +
       `${APPROVED_CONTEXT.contact.location}.`,
+    '',
+    'HOW HE HAS WORKED:',
+    ...APPROVED_CONTEXT.howHeHasWorked.map((line) => `- ${line}`),
     '',
     'APPROVED SKILLS (name [confidence]: summary):',
     ...skillLines,

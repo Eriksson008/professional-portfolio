@@ -61,10 +61,10 @@ export const SKILLS: SkillKnowledge[] = [
     aliases: ['typescript', 'ts'],
     confidence: 'professional',
     publicSafe: true,
-    summary: 'Daily professional language for frontend work; strict-mode TypeScript across projects.',
+    summary: 'Main professional language for frontend work; strict-mode TypeScript across projects.',
     relatedProjects: ['Professional Portfolio', 'Enterprise AI Client Assist'],
     allowedAnswer:
-      'Yes — TypeScript is part of Fredrik’s daily professional stack. His enterprise React work ' +
+      'Yes — TypeScript is one of Fredrik’s main professional languages. His enterprise React work ' +
       'and this portfolio (including its Cloudflare Worker backend) are written in strict-mode ' +
       'TypeScript.',
   },
@@ -260,10 +260,10 @@ export const SKILLS: SkillKnowledge[] = [
     allowedAnswer:
       'Yes — Fredrik works with AWS professionally. He deployed an enterprise AI assistant on ' +
       'ECS/Fargate behind an Application Load Balancer with OIDC/Azure AD authentication, ' +
-      'integrates Amazon Bedrock models, and ships with Docker and CI/CD pipelines. The ' +
-      'infrastructure is defined in CloudFormation with configuration held in Secrets ' +
-      'Manager/SSM, so the environment is code rather than console clicks. He supports in ' +
-      'production what he deploys.',
+      'integrated Amazon Bedrock models, and shipped with Docker and CI/CD pipelines. The ' +
+      'infrastructure was defined in CloudFormation with configuration held in Secrets ' +
+      'Manager/SSM, so the environment was code rather than console clicks. He supported in ' +
+      'production what he deployed.',
   },
   {
     name: 'Amazon Bedrock',
@@ -298,7 +298,7 @@ export const SKILLS: SkillKnowledge[] = [
     publicSafe: true,
     summary: 'Primary professional backend language (Spring Boot services in production).',
     allowedAnswer:
-      'Yes — Java is Fredrik’s primary professional backend language. He builds and supports ' +
+      'Yes — Java is Fredrik’s primary professional backend language. He built and supported ' +
       'Spring Boot services in production, including the backend of an enterprise AI assistant ' +
       'and secure onboarding portal services.',
   },
@@ -307,10 +307,10 @@ export const SKILLS: SkillKnowledge[] = [
     aliases: ['apex', 'salesforce apex', 'soql', 'apex trigger', 'apex triggers', 'batch apex', 'queueable apex', 'test class', 'test classes'],
     confidence: 'professional',
     publicSafe: true,
-    summary: '#1 contributor on an enterprise Salesforce platform; daily Apex development.',
+    summary: '#1 contributor on an enterprise Salesforce platform; Apex triggers, classes, Batch and Queueable jobs.',
     relatedProjects: ['Enterprise Salesforce Platform'],
     allowedAnswer:
-      'Yes — Fredrik writes Apex daily as the #1 contributor on an enterprise Salesforce ' +
+      'Yes — Fredrik wrote Apex as the #1 contributor on an enterprise Salesforce ' +
       'platform, where he led the team from 2025 and owned releases and production support. ' +
       'That includes Apex triggers and classes, asynchronous Batch and Queueable Apex for ' +
       'high-volume processing, test classes, and SOQL — both writing it and tuning it, alongside ' +
@@ -325,8 +325,8 @@ export const SKILLS: SkillKnowledge[] = [
     summary: 'Professional LWC development on an enterprise Salesforce platform (plus OmniStudio).',
     relatedProjects: ['Enterprise Salesforce Platform'],
     allowedAnswer:
-      'Yes — Fredrik builds Lightning Web Components professionally on an enterprise Salesforce ' +
-      'platform, alongside Apex and OmniStudio. He is the platform’s #1 contributor and led its ' +
+      'Yes — Fredrik built Lightning Web Components professionally on an enterprise Salesforce ' +
+      'platform, alongside Apex and OmniStudio. He was the platform’s #1 contributor and led its ' +
       'team.',
   },
   {
@@ -334,7 +334,7 @@ export const SKILLS: SkillKnowledge[] = [
     aliases: ['copado'],
     confidence: 'professional',
     publicSafe: true,
-    summary: 'Owns Copado deployments and release coordination on an enterprise Salesforce platform.',
+    summary: 'Owned Copado deployments and release coordination on an enterprise Salesforce platform.',
     relatedProjects: ['Enterprise Salesforce Platform'],
     allowedAnswer:
       'Yes — Fredrik owned Copado deployments and release coordination for an enterprise ' +
