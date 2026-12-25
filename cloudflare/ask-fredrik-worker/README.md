@@ -244,7 +244,7 @@ This repo uses `wrangler.jsonc`; the TOML equivalents are shown for reference.
   "ACCESS_TEAM_DOMAIN": "",              // https://<team>.cloudflareaccess.com — admin auth
   "ACCESS_APP_AUD": "",                  // Access app AUD tag — admin auth
   "ASK_FREDRIK_AI_ENABLED": "false",                      // flip to "true" to enable AI
-  "ASK_FREDRIK_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
+  "ASK_FREDRIK_MODEL": "@cf/google/gemma-4-26b-a4b-it",
   "ASK_FREDRIK_AI_TIMEOUT_MS": "6000",
   "ASK_FREDRIK_MAX_OUTPUT_TOKENS": "250",
   "ASK_FREDRIK_RATE_LIMIT_WINDOW_SECONDS": "60",
@@ -262,7 +262,7 @@ binding = "AI"
 ACCESS_TEAM_DOMAIN = ""
 ACCESS_APP_AUD = ""
 ASK_FREDRIK_AI_ENABLED = "true"
-ASK_FREDRIK_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8"
+ASK_FREDRIK_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 ASK_FREDRIK_AI_TIMEOUT_MS = "6000"
 ASK_FREDRIK_MAX_OUTPUT_TOKENS = "250"
 ASK_FREDRIK_RATE_LIMIT_WINDOW_SECONDS = "60"
@@ -273,10 +273,11 @@ All tuning vars are optional — the Worker applies the same defaults in code wh
 unset or unparseable. The two `ACCESS_*` vars are required **for the admin endpoints only**
 (empty → `/admin/*` fails closed with 503; `/ask` is unaffected).
 `ASK_FREDRIK_AI_ENABLED` defaults to **off**; only the literal string `"true"`
-enables AI. If `@cf/meta/llama-3.1-8b-instruct-fp8` is ever retired, set `ASK_FREDRIK_MODEL` to
+enables AI. If `@cf/google/gemma-4-26b-a4b-it` is ever retired, set `ASK_FREDRIK_MODEL` to
 any currently available small **instruct/text-generation** model from the
 [Workers AI model catalog](https://developers.cloudflare.com/workers-ai/models/) (pick one
-whose page shows the `messages` chat input) — no code change needed.
+whose page shows the `messages` chat input). The Worker reads both reply shapes Workers AI uses
+(`response` and `choices`), but ask a new model real questions before deploying it: some invent facts.
 
 ### Cloudflare Access setup (admin auth)
 

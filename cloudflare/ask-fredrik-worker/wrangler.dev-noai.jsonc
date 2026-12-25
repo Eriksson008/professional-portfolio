@@ -19,7 +19,7 @@
     // Besides the origins in src/index.ts: Engineering Mind's own address.
     "ASK_FREDRIK_ALLOWED_ORIGINS": "https://erikssonfredrik.com",
     "ASK_FREDRIK_AI_ENABLED": "false",
-    "ASK_FREDRIK_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
+    "ASK_FREDRIK_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "ASK_FREDRIK_AI_TIMEOUT_MS": "10000",
     "ASK_FREDRIK_MAX_OUTPUT_TOKENS": "250",
     "ASK_FREDRIK_RATE_LIMIT_WINDOW_SECONDS": "60",

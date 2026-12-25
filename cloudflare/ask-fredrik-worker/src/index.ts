@@ -92,7 +92,7 @@ export interface Env {
 
 type AskSource = 'ai' | 'fallback' | 'static' | 'blocked' | 'rate_limited';
 
-const DEFAULT_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
+const DEFAULT_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const DEFAULT_AI_TIMEOUT_MS = 6000;
 const DEFAULT_MAX_OUTPUT_TOKENS = 250;
 const DEFAULT_RATE_LIMIT_WINDOW_SECONDS = 60;
@@ -261,6 +261,8 @@ async function callWorkersAi(env: Env, question: string, site: Site | null, text
           { role: 'user', content: question },
         ],
         max_tokens: maxTokens,
+        // The current small models think first, and would spend all their tokens on it. Models without the switch ignore it.
+        chat_template_kwargs: { enable_thinking: false },
       }),
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error(`Workers AI timed out after ${timeoutMs}ms`)), timeoutMs)
@@ -283,14 +285,17 @@ async function callWorkersAi(env: Env, question: string, site: Site | null, text
 }
 
 /** Pull the generated text out of a Workers AI result; empty string if the
- *  shape is unexpected. Text-generation models return { response: string }. */
-function extractAiText(result: unknown): string {
+ *  shape is unexpected. Older text-generation models return
+ *  { response: string }, current ones { choices: [{ message: { content } }] }. */
+export function extractAiText(result: unknown): string {
   if (typeof result === 'string') return result.trim();
-  if (typeof result === 'object' && result !== null && 'response' in result) {
-    const response = (result as { response: unknown }).response;
-    if (typeof response === 'string') return response.trim();
-  }
-  return '';
+  if (typeof result !== 'object' || result === null) return '';
+  const { response, choices } = result as {
+    response?: unknown;
+    choices?: { message?: { content?: unknown } }[];
+  };
+  const text = response ?? (Array.isArray(choices) ? choices[0]?.message?.content : undefined);
+  return typeof text === 'string' ? text.trim() : '';
 }
 
 interface LogEntry {

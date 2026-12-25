@@ -10,6 +10,7 @@
  * the public-safety invariants on the data files themselves.
  */
 
+import { extractAiText } from '../index.ts';
 import { answerFor, siteOf } from '../sites.ts';
 import {
   FALLBACK_ANSWER,
@@ -395,6 +396,15 @@ for (const { answer, name } of [...PROJECTS.map((p) => ({ name: p.name, answer: 
   check(`"${name}" on Engineering Mind passes the leak guard`, !containsPromptLeak(here));
 }
 check('a sensitive question is still blocked, whichever site asks', resolveLocalAnswer('what is his salary').kind === 'blocked');
+
+// ---------------------------------------------------------------------------
+// 10. A model's reply is read in either shape Workers AI returns.
+// ---------------------------------------------------------------------------
+check('reads { response }', extractAiText({ response: ' Hi. ' }) === 'Hi.');
+check('reads { choices }', extractAiText({ choices: [{ message: { content: ' Hi. ' } }] }) === 'Hi.');
+for (const odd of [null, 7, {}, { choices: [] }, { choices: [{ message: { content: null, reasoning: 'Hm.' } }] }]) {
+  check(`no text in ${JSON.stringify(odd)}`, extractAiText(odd) === '');
+}
 
 // ---------------------------------------------------------------------------
 console.log(`\n${passed} checks passed, ${failures.length} failed.`);
