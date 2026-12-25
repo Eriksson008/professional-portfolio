@@ -1,5 +1,7 @@
 # Ask Fredrik — mobile concierge redesign
 
+Status: done - released in `27bc1f3` and `3880d6f`, confirmed on a real iPhone.
+
 ## Outcome
 
 On a phone, Ask Fredrik is a full-viewport AI concierge sheet rather than a floating widget: it owns

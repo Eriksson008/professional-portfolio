@@ -5,7 +5,7 @@
 > candidates do two `drawImage` calls per paint rather than one. The numbers below were taken on
 > the single-draw renderer and are **not** re-measured here. Chapters 02-04, which use the new
 > renderer, were measured separately and are stall-free on the same patterns
-> (`tasks/2026-08-19-cinematic-launch-narrative.md`); the conclusions of this experiment — pixels
+> (`tasks/done/2026-08-19-cinematic-launch-narrative.md`); the conclusions of this experiment — pixels
 > not bits, frames over video, 97 over 193 — are unaffected, but a like-for-like re-run of
 > `?hero=frames-97` has not been done.
 

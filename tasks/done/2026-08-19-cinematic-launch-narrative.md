@@ -1,6 +1,8 @@
 # Task — Cinematic launch narrative (astronaut → engineer → ignition → systems → work)
 
-**Status:** in progress · **Owner:** single implementation owner (this session) · **Date:** 2026-08-19
+Status: done - on `main` and deployed; last film change `bfeafa1`. The known gaps below are optional.
+
+**Date:** 2026-08-19
 
 ## Outcome
 

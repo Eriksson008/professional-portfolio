@@ -148,7 +148,7 @@ restraint" as a taste cue rendered a literal Apple logo into frame.
   keyed on the ref object, which is null on first commit and never re-ran. StrictMode's
   double-invoke hid it in development entirely. The hook now takes the element.
 
-Full detail and the measurement tables: `tasks/2026-08-19-cinematic-launch-narrative.md`.
+Full detail and the measurement tables: `tasks/done/2026-08-19-cinematic-launch-narrative.md`.
 
 **2026-08-14 — the cinematic hero was measured against four alternatives; the default did
 not change, but two candidates now ship alongside it for real-device comparison.** Two experiments
@@ -262,7 +262,7 @@ turn, and reopening the panel after scrolling up landed the reader on their olde
 simulated keyboard, then **confirmed by the user on a real iPhone** — the device and the
 keyboard-open scenario that produced the original report. Backend untouched. Spec:
 `docs/superpowers/specs/2026-08-14-ask-fredrik-mobile-concierge-design.md`; task packet:
-`tasks/2026-08-14-ask-fredrik-mobile-concierge.md`.
+`tasks/done/2026-08-14-ask-fredrik-mobile-concierge.md`.
 
 **2026-08-13 (second pass) — the phone hero composition was reversed, the closing film moved above
 the closing text on phones, a latent desktop collision was fixed, and the header brand became the
@@ -1400,7 +1400,7 @@ Related: `../second-brain/02-Projects/Repository System.md` and the sibling `res
   does. Backend, `/ask` contract, logging and admin untouched. **Confirmed by the user on a real
   iPhone** after deploy, closing the emulation blind spot this change was verified through. Spec:
   `docs/superpowers/specs/2026-08-14-ask-fredrik-mobile-concierge-design.md`; task packet:
-  `tasks/2026-08-14-ask-fredrik-mobile-concierge.md`.
+  `tasks/done/2026-08-14-ask-fredrik-mobile-concierge.md`.
 - [x] **Phone hero composition reversed, closing film moved above the closing text, desktop
   telemetry collision fixed, header brand simplified — 2026-08-13 (second pass).** The stacked phone hero
   from the entry below was reversed: the film fills the phone frame again and the identity rises on

@@ -1,5 +1,7 @@
 # Fix Ask Fredrik consistency and iPhone cinematic controls
 
+Status: done - released in `89a7d83`.
+
 ## Outcome
 
 Ask Fredrik gives the same accurate answer every time a visitor asks about the ~16K highlight, and

@@ -1,5 +1,7 @@
 # Smooth scroll-video Option A
 
+Status: done - released in `89a7d83`.
+
 ## Outcome
 
 Make the astronaut hero and finale feel more consistently responsive while retaining the existing

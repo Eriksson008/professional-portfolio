@@ -1,5 +1,7 @@
 # Cloudflare Access auth for the Ask Fredrik admin app
 
+Status: done - live since 2026-07-23; `/admin/*` redirects to the Access login.
+
 ## Outcome
 
 The private admin dashboard (`/admin/ask-fredrik/`) no longer asks the administrator to paste a

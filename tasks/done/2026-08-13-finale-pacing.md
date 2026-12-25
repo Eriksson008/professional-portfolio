@@ -1,5 +1,7 @@
 # Match finale scrub pacing to the opening hero
 
+Status: done - released in `f1a8ca9`.
+
 ## Outcome
 
 Make the closing astronaut film consume approximately the same physical scroll distance as the

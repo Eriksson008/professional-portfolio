@@ -1,5 +1,7 @@
 # 4K astronaut media refresh
 
+Status: done - released in `c2fc7e4`.
+
 ## Outcome
 
 Replace the portfolio's astronaut video and social-image sources with the user-provided 4K renders,
