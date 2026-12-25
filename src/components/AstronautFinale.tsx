@@ -327,7 +327,7 @@ export function AstronautFinale() {
             <p className="sheet-mark">
               <span className="sheet-no">07</span>
               <span className="sheet-rule" aria-hidden="true" />
-              <span className="sheet-eyebrow">Open to meaningful engineering work</span>
+              <span className="sheet-eyebrow">Contact</span>
             </p>
             <h2 className="finale-title">
               Let&rsquo;s build something precise, intelligent, and polished.
@@ -337,8 +337,7 @@ export function AstronautFinale() {
               discipline to teams building tools that need to feel effortless.
             </p>
             <p className="finale-roles">
-              Open to Senior Software Engineer, Salesforce Engineer, Backend, Full-Stack, Cloud /
-              Application Engineer, and technical-leadership-track opportunities.
+              Currently at CHG. For a question about any of this work, write to me.
             </p>
             <div className="finale-actions">
               <a

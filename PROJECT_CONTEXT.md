@@ -990,8 +990,8 @@ min(44vw, 58vh)`, `aspect-ratio: 1.35` — inset on the glass, labels no longer 
   through the reveal, breaking every fixed text-over-video placement). The film is therefore
   shown **whole (16:9, never cover-cropped)**: desktop = CTA column left + film right, bled to
   the right viewport edge via negative margin (`min(0px, calc((var(--wrap) - 100vw) / 2))`);
-  mobile = full-width 16:9 band above the stacked content. Copy: eyebrow "Open to meaningful
-  engineering work", headline "Let's build something precise, intelligent, and polished.",
+  mobile = full-width 16:9 band above the stacked content. Copy: eyebrow "Contact"
+  (until 2026-12-24 "Open to meaningful engineering work"), headline "Let's build something precise, intelligent, and polished.",
   new product-sense body line + the existing roles line, buttons Contact Me (mailto) / View
   Résumé / GitHub / LinkedIn (all aria-labeled), email + résumé-mirror note + source-repo line
   kept. Lazy: `preload="metadata"` until an IntersectionObserver sees the section within two

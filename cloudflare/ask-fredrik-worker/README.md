@@ -79,7 +79,12 @@ context object, secrets, stack traces, or internal error details.
 
 `GET /` is a health check. CORS on `/ask` is allowlisted to local development
 (`http://localhost:*`, `http://127.0.0.1:*`) and the GitHub Pages origin
-(`https://eriksson008.github.io`) — edit the allowlist at the top of `src/index.ts`.
+(`https://eriksson008.github.io`). For a new domain, set the
+`ASK_FREDRIK_ALLOWED_ORIGINS` var (comma-separated) in `wrangler.jsonc`; no code change is needed.
+
+**More than one site asks.** The portfolio and Engineering Mind share this Worker: one set of facts, one
+privacy filter, one log. `src/sites.ts` reads the caller's `page` and puts the curated answers in
+that site's terms (what "this site" means, where the résumé is). To add a site, add an entry there.
 
 **Admin auth** is Cloudflare Access: the edge gate signs the user in, and the Worker
 *re-validates* the forwarded `Cf-Access-Jwt-Assertion` JWT itself (`src/access.ts` — RS256

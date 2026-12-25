@@ -10,6 +10,7 @@
  * the public-safety invariants on the data files themselves.
  */
 
+import { answerFor, siteOf } from '../sites.ts';
 import {
   FALLBACK_ANSWER,
   NOT_CONFIRMED_ANSWER,
@@ -368,6 +369,32 @@ const promptLower = prompt.toLowerCase();
 for (const leak of ['password:', 'api key =', 'home address:', 'ssn', 'begin rsa']) {
   check(`prompt contains no "${leak}"`, !promptLower.includes(leak));
 }
+
+// ---------------------------------------------------------------------------
+// 9. Each site is answered in its own terms (src/sites.ts).
+// ---------------------------------------------------------------------------
+const mind = siteOf('engineering-mind/messages');
+check('Engineering Mind is recognized from Messages and from Mail', mind !== null && siteOf('engineering-mind/mail') === mind);
+for (const page of [null, '', '/', '/admin', 'https://example.com/engineering-mind/']) {
+  check(`page ${JSON.stringify(page)} is the portfolio`, siteOf(page) === null);
+}
+const answered = (question: string, site = mind): string => {
+  const local = resolveLocalAnswer(question);
+  return local.kind === 'match' ? answerFor(site, question, local.intent, local.answer) : '';
+};
+check('"What is this site?" on Engineering Mind is about Engineering Mind', answered('What is this site built with?').startsWith('You are on Fredrik’s portfolio: an astronaut'));
+check('...and on the portfolio is about the portfolio', answered('What is this site built with?', null).includes('is the site you’re on'));
+const about = answered('Tell me about the Professional Portfolio');
+check('the portfolio, asked about on Engineering Mind, is another site of his', about.includes('is another site of his') && !about.includes('the site you’re on'));
+check('"all the context you have of his portfolio" does not say Engineering Mind is the portfolio', !answered('whats all context you have of his portfolio').includes('the site you’re on'));
+check('the résumé is in Files on Engineering Mind', !answered('How can I contact him?').includes('Contact section'));
+// No curated answer, put in its terms, may still claim to be on the portfolio or trip the leak guard.
+for (const { answer, name } of [...PROJECTS.map((p) => ({ name: p.name, answer: p.allowedAnswer })), ...SKILLS.map((x) => ({ name: x.name, answer: x.allowedAnswer }))]) {
+  const here = answerFor(mind, '', null, answer);
+  check(`"${name}" on Engineering Mind does not say "this portfolio"`, !/this portfolio|the site you’re on|Contact section/.test(here));
+  check(`"${name}" on Engineering Mind passes the leak guard`, !containsPromptLeak(here));
+}
+check('a sensitive question is still blocked, whichever site asks', resolveLocalAnswer('what is his salary').kind === 'blocked');
 
 // ---------------------------------------------------------------------------
 console.log(`\n${passed} checks passed, ${failures.length} failed.`);

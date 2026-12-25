@@ -20,7 +20,7 @@ export const profile = {
     { field: 'Scale', value: '750+ commits · 6 repos · 120+ stories' },
     { field: 'Recognition', value: 'Exceptional Impact · 2023–2025' },
     { field: 'Location', value: 'Austin, TX Metro Area' },
-    { field: 'Status', value: 'Open to senior / lead roles' },
+    { field: 'Status', value: 'Currently at CHG' },
   ],
   about: [
     'I started in mechanical engineering — project management, technical drawings, and facility design — where I learned to break ambiguous problems into precise, buildable specifications. After the Dev10 software engineering program I moved into software full-time and joined an enterprise Group Insurance technology organization in February 2022 — first as a consultant through Genesis Corp, then as a direct employee from June 2023.',

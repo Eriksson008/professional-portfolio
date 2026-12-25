@@ -36,6 +36,7 @@
 import { authenticateAdmin, type AdminIdentity } from './access.ts';
 import { FALLBACK_ANSWER, RATE_LIMITED_ANSWER, SYSTEM_PROMPT } from './fredrik-context.ts';
 import { containsPromptLeak, resolveLocalAnswer } from './matcher.ts';
+import { answerFor, type Site, siteOf } from './sites.ts';
 
 /** Minimal structural type for the Workers AI binding — keeps the Worker
  *  compiling and running whether or not the binding is configured. */
@@ -84,6 +85,9 @@ export interface Env {
   /** FIFO retention for the D1 log: newest N rows are kept, older rows are
    *  trimmed after each insert. Default 1000. "0" disables trimming. */
   ASK_FREDRIK_LOG_MAX_ROWS?: string;
+  /** More origins that may call /ask, comma-separated (a new domain, say),
+   *  besides the ones in ALLOWED_ORIGINS. */
+  ASK_FREDRIK_ALLOWED_ORIGINS?: string;
 }
 
 type AskSource = 'ai' | 'fallback' | 'static' | 'blocked' | 'rate_limited';
@@ -119,7 +123,8 @@ function envInt(value: string | undefined, fallback: number, min: number, max: n
 /**
  * CORS allowlist for /ask: local development (any localhost/127.0.0.1 port —
  * Vite dev 5173, Vite preview 4173, the Docker/nginx site on 8790) plus the
- * GitHub Pages portfolio origin. Everything else gets no CORS headers.
+ * GitHub Pages origin, which serves both of his sites, plus any listed in
+ * ASK_FREDRIK_ALLOWED_ORIGINS. Everything else gets no CORS headers.
  * The /admin/* endpoints are same-origin with the Worker-served dashboard in
  * production, so they answer CORS only for localhost origins — the Vite dev
  * server during local development. No other origin can read them.
@@ -130,10 +135,12 @@ const ALLOWED_ORIGIN_PATTERNS = [
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
 
-function resolveCorsOrigin(request: Request): string | null {
+function resolveCorsOrigin(request: Request, env: Env): string | null {
   const origin = request.headers.get('Origin');
   if (origin === null) return null;
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  const more = (env.ASK_FREDRIK_ALLOWED_ORIGINS ?? '').split(',').map((o) => o.trim());
+  if (more.includes(origin)) return origin;
   if (ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin))) return origin;
   return null;
 }
@@ -207,17 +214,50 @@ function isRateLimited(keys: string[], windowMs: number, maxRequests: number, no
  * empty/invalid responses, quota errors, and thrown errors all resolve to
  * null so the caller falls back. No retries, no streaming.
  */
-async function callWorkersAi(env: Env, question: string): Promise<{ answer: string; model: string } | null> {
+/**
+ * "text" style: the caller is a chat-style surface (the Messages app in Engineering Mind’s workspace) that wants a reply the length
+ * of a text message. The model is told so and given fewer tokens; curated answers, which are written as full
+ * paragraphs, are cut to their opening sentences (`toTextMessage`). Nothing is added to an answer, only removed.
+ */
+const TEXT_STYLE_PROMPT =
+  '\n\nStyle for this reply: a text message. At most two short sentences, plain and friendly, no lists, no markdown, no preamble.';
+const TEXT_STYLE_MAX_TOKENS = 90;
+const TEXT_STYLE_MAX_CHARS = 240;
+
+/** The opening of an answer, as a text message: whole sentences only, up to two and about 240 characters. */
+export function toTextMessage(answer: string): string {
+  // A sentence ends at ., ! or ? followed by a space and a capital (or an opening quote or bracket): a full stop
+  // inside a web address or an abbreviation is not an end.
+  const sentences = answer
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/([.!?])\s+(?=[A-Z“"(])/g, '$1\n')
+    .split('\n')
+    .filter((part) => part.trim() !== '');
+  let out = '';
+  for (const sentence of sentences.slice(0, 2)) {
+    const next = (out ? `${out} ` : '') + sentence.trim();
+    if (out && next.length > TEXT_STYLE_MAX_CHARS) break;
+    out = next;
+  }
+  return out.length > TEXT_STYLE_MAX_CHARS + 60 ? `${out.slice(0, TEXT_STYLE_MAX_CHARS).replace(/\s+\S*$/, '')}…` : out;
+}
+
+async function callWorkersAi(env: Env, question: string, site: Site | null, texting = false): Promise<{ answer: string; model: string } | null> {
   const ai = env.AI;
   if (!ai) return null;
   const model = env.ASK_FREDRIK_MODEL || DEFAULT_AI_MODEL;
   const timeoutMs = envInt(env.ASK_FREDRIK_AI_TIMEOUT_MS, DEFAULT_AI_TIMEOUT_MS, 500, 30000);
-  const maxTokens = envInt(env.ASK_FREDRIK_MAX_OUTPUT_TOKENS, DEFAULT_MAX_OUTPUT_TOKENS, 16, 1024);
+  const configured = envInt(env.ASK_FREDRIK_MAX_OUTPUT_TOKENS, DEFAULT_MAX_OUTPUT_TOKENS, 16, 1024);
+  const maxTokens = texting ? Math.min(configured, TEXT_STYLE_MAX_TOKENS) : configured;
   try {
     const result = await Promise.race([
       ai.run(model, {
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          {
+            role: 'system',
+            content: SYSTEM_PROMPT + (site ? `\n\n${site.prompt}` : '') + (texting ? TEXT_STYLE_PROMPT : ''),
+          },
           { role: 'user', content: question },
         ],
         max_tokens: maxTokens,
@@ -328,6 +368,8 @@ interface AskRequestBody {
   question?: unknown;
   sessionId?: unknown;
   page?: unknown;
+  /** "text" asks for a reply the length of a text message (see TEXT_STYLE_PROMPT). Anything else is ignored. */
+  style?: unknown;
 }
 
 /** Optional client-supplied string: kept only if it's a string, length-capped. */
@@ -367,15 +409,18 @@ async function handleAsk(
 
   const sessionId = optionalString(body.sessionId, 100);
   const page = optionalString(body.page, 300);
+  const texting = body.style === 'text';
+  const site = siteOf(page);
 
   /** Log (off the response path) and answer in one step. Always HTTP 200 —
    *  the widget renders the answer whatever the source. */
   const respond = (
-    answer: string,
+    full: string,
     source: AskSource,
     matchedIntent: string | null,
     model: string | null
   ): Response => {
+    const answer = texting ? toTextMessage(full) : full;
     ctx.waitUntil(
       logQuestion(env, request, {
         question,
@@ -421,19 +466,19 @@ async function handleAsk(
     return respond(local.answer, 'blocked', 'sensitive', null);
   }
   if (local.kind === 'match') {
-    return respond(local.answer, 'static', local.intent, null);
+    return respond(answerFor(site, question, local.intent, local.answer), 'static', local.intent, null);
   }
 
   // 4. Workers AI, only when explicitly enabled and bound.
   if ((env.ASK_FREDRIK_AI_ENABLED ?? '').toLowerCase() === 'true') {
-    const ai = await callWorkersAi(env, question);
+    const ai = await callWorkersAi(env, question, site, texting);
     if (ai) {
       return respond(ai.answer, 'ai', null, ai.model);
     }
   }
 
   // 5. Curated fallback — AI disabled, missing, timed out, or failed.
-  return respond(FALLBACK_ANSWER, 'fallback', null, null);
+  return respond(answerFor(site, question, null, FALLBACK_ANSWER), 'fallback', null, null);
 }
 
 /**
@@ -697,7 +742,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/ask') {
-      const origin = resolveCorsOrigin(request);
+      const origin = resolveCorsOrigin(request, env);
       if (request.method === 'OPTIONS') {
         const headers = new Headers({
           'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -758,7 +803,7 @@ export default {
           endpoints: ['POST /ask', 'GET /admin/me', 'GET /admin/logs', 'GET /admin/stats'],
         },
         200,
-        resolveCorsOrigin(request)
+        resolveCorsOrigin(request, env)
       );
     }
 

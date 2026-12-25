@@ -100,10 +100,8 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
       'on the market',
     ],
     answer:
-      'Start dates and timing are best covered with Fredrik directly — he is glad to talk through ' +
-      'those in a conversation rather than here. He is based in the Austin, TX metro area and open ' +
-      'to Senior Software Engineer, technical-leadership-track, platform, backend/full-stack, and ' +
-      'AI-enabled application roles. His role history and dates are on the résumé linked from this ' +
+      'Fredrik currently works at CHG and is based in the Austin, TX metro area. Anything about ' +
+      'timing is best covered with him directly rather than here. His role history and dates are on the résumé linked from this ' +
       'portfolio, and he can be reached at eriksson.fredrik08@gmail.com or on LinkedIn.',
   },
   {
@@ -288,8 +286,6 @@ export const CURATED_ANSWERS: CuratedAnswer[] = [
       'You can reach Fredrik at eriksson.fredrik08@gmail.com or on LinkedIn ' +
       '(linkedin.com/in/eriksson-fredrik); his code is at github.com/Eriksson008. His one-page ' +
       'résumé — same facts and numbers as this site — is available from the Contact section. He ' +
-      'is based in the Austin, TX metro area and open to senior and lead roles — reach out about ' +
-      'senior engineer, full-stack, Salesforce, cloud/application, or tech-lead-track ' +
-      'opportunities.',
+      'is based in the Austin, TX metro area and currently works at CHG.',
   },
 ];

@@ -16,6 +16,8 @@
   ],
   "assets": { "directory": "./public" },
   "vars": {
+    // Besides the origins in src/index.ts: Engineering Mind's own address.
+    "ASK_FREDRIK_ALLOWED_ORIGINS": "https://erikssonfredrik.com",
     "ASK_FREDRIK_AI_ENABLED": "false",
     "ASK_FREDRIK_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
     "ASK_FREDRIK_AI_TIMEOUT_MS": "10000",

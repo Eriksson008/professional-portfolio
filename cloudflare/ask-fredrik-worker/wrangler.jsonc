@@ -94,6 +94,8 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "https://fredrikeriksson.cloudflareaccess.com",
     "ACCESS_APP_AUD": "3b4b8c76a02094b48bb0d9059d0f9b3c3a529ef82e9a6a5a04aec751eb0f3210",
+    // Besides the origins in src/index.ts: Engineering Mind's own address.
+    "ASK_FREDRIK_ALLOWED_ORIGINS": "https://erikssonfredrik.com",
     "ASK_FREDRIK_AI_ENABLED": "true",
     "ASK_FREDRIK_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
     "ASK_FREDRIK_AI_TIMEOUT_MS": "10000",
