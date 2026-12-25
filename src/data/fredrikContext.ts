@@ -72,7 +72,7 @@ export const curatedAnswers: CuratedAnswer[] = [
       'move on from',
     ],
     answer:
-      'Fredrik would rather cover that with you directly than through a portfolio assistant. What the record shows: three consecutive “Exceptional Impact” ratings, 750+ commits across 6 production systems, and a year and a half of acting Technical Lead responsibility across two teams. He is looking for a role where that level of ownership comes with the matching title and scope, and where he can keep building and operating platforms end to end.',
+      'Fredrik would rather cover that with you directly than through a portfolio assistant. What the record shows: three consecutive “Exceptional Impact” ratings, 750+ commits across 6 production systems, and a year and a half of acting Technical Lead responsibility across two teams. He currently works at CHG.',
   },
   {
     id: 'strengths',
