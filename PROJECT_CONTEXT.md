@@ -634,8 +634,12 @@ docker compose up --build       # production container at http://localhost:8790 
   have churned every workflow path, the Vite `outDir`, and the sibling `resume-project` coherence
   checks for no gain.
 
+- **2026-12-25 — The served résumé no longer carries a phone number (user decision).** Replaces the
+  exception below. Same page, same words, only the number left out; the copy for job boards comes from
+  the private `../resume-project`.
+
 - **2026-07-27 — The phone number on `public/resume.pdf` is an accepted exception to the privacy
-  rule (user decision).** An independent review flagged that the served résumé carries a phone
+  rule (user decision; replaced 2026-12-25).** An independent review flagged that the served résumé carries a phone
   number on a crawlable URL while `AGENTS.md` said "do not expose personal phone number".
   Resolved in favor of keeping it: that PDF is the artifact uploaded to job boards and job-hunting
   sites, where omitting a phone number costs callbacks. **The exception is scoped to that one
